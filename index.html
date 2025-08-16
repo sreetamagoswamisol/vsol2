@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VSOL Business Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <h1>VSOL Business Manager</h1>
+        <p>Powered by Vaibwork PVT LTD</p>
+    </header>
+
+    <!-- Main layout with sidebar and content area -->
+    <div id="app-container">
+        <!-- Side navigation bar -->
+        <nav id="sidebar">
+            <ul>
+                <li class="nav-item active" data-target="dashboard">Dashboard</li>
+                <li class="nav-item" data-target="customers">Customers</li>
+                <li class="nav-item" data-target="items">Items</li>
+                <!-- Banking module for bank accounts and transactions -->
+                <li class="nav-item" data-target="banking">Banking</li>
+                <!-- Sales & purchase modules -->
+                <li class="nav-item" data-target="sales">Sales</li>
+                <li class="nav-item" data-target="purchases">Purchases</li>
+                <!-- Quotes module (renamed from Estimates) -->
+                <li class="nav-item" data-target="quotes">Quotes</li>
+                <!-- Orders and notes -->
+                <li class="nav-item" data-target="salesOrders">Sales Orders</li>
+                <li class="nav-item" data-target="purchaseOrders">Purchase Orders</li>
+                <li class="nav-item" data-target="creditNotes">Credit Notes</li>
+                <!-- Payments received -->
+                <li class="nav-item" data-target="payments">Payments</li>
+                <!-- Recurring transactions -->
+                <li class="nav-item" data-target="recurringInvoices">Recurring Invoices</li>
+                <li class="nav-item" data-target="recurringBills">Recurring Bills</li>
+                <!-- Documents & reports -->
+                <li class="nav-item" data-target="documents">Documents</li>
+                <li class="nav-item" data-target="reports">Reports</li>
+                <li class="nav-item" data-target="settings">Settings</li>
+            </ul>
+        </nav>
+        
+        <!-- Content area where different sections will be displayed -->
+        <main id="content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active-section">
+                <h2>Business Dashboard</h2>
+                <div class="cards">
+                    <div class="card" id="card-cash">
+                        <h3>Cash in Hand</h3>
+                        <p class="value" id="cash-value">₹0</p>
+                    </div>
+                    <div class="card" id="card-stock-value">
+                        <h3>Stock Value</h3>
+                        <p class="value" id="stock-value">₹0</p>
+                    </div>
+                    <div class="card" id="card-bank-balance">
+                        <h3>Bank Balance</h3>
+                        <p class="value" id="bank-balance">₹0</p>
+                    </div>
+                </div>
+                <div class="charts">
+                    <!-- Placeholder for future charts -->
+                    <canvas id="sales-chart"></canvas>
+                </div>
+            </section>
+
+            <!-- Customers Section -->
+            <section id="customers" class="section">
+                <h2>Customers</h2>
+                <button id="add-customer-btn" class="primary-btn">Add Customer</button>
+                <table id="customer-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>GSTIN</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Customers will be appended here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Quotes Section (previously Estimates) -->
+            <section id="quotes" class="section">
+                <h2>Quotes</h2>
+                <button id="add-quote-btn" class="primary-btn">Create Quote</button>
+                <table id="quote-table">
+                    <thead>
+                        <tr>
+                            <th>Quote No</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Total Amount (₹)</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Quotes will be appended here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Payments Section -->
+            <section id="payments" class="section">
+                <h2>Payments Received</h2>
+                <button id="add-payment-btn" class="primary-btn">Record Payment</button>
+                <table id="payment-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Invoice No</th>
+                            <th>Customer</th>
+                            <th>Amount (₹)</th>
+                            <th>Mode</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Payments will be appended here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Sales Orders Section -->
+            <section id="salesOrders" class="section">
+                <h2>Sales Orders</h2>
+                <button id="add-sales-order-btn" class="primary-btn">Create Sales Order</button>
+                <table id="sales-order-table">
+                    <thead>
+                        <tr>
+                            <th>Order No</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Total Amount (₹)</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Sales orders will be appended here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Purchase Orders Section -->
+            <section id="purchaseOrders" class="section">
+                <h2>Purchase Orders</h2>
+                <button id="add-purchase-order-btn" class="primary-btn">Create Purchase Order</button>
+                <table id="purchase-order-table">
+                    <thead>
+                        <tr>
+                            <th>Order No</th>
+                            <th>Date</th>
+                            <th>Supplier</th>
+                            <th>Total Amount (₹)</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Purchase orders will be appended here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Credit Notes Section -->
+            <section id="creditNotes" class="section">
+                <h2>Credit Notes</h2>
+                <button id="add-credit-note-btn" class="primary-btn">Create Credit Note</button>
+                <table id="credit-note-table">
+                    <thead>
+                        <tr>
+                            <th>Credit Note No</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Reference</th>
+                            <th>Total Amount (₹)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Credit notes will be appended here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Documents Section -->
+            <section id="documents" class="section">
+                <h2>Documents</h2>
+                <button id="add-document-btn" class="primary-btn">Upload Document</button>
+                <table id="document-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Associated With</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Documents will be appended here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Items Section -->
+            <section id="items" class="section">
+                <h2>Items / Inventory</h2>
+                <button id="add-item-btn" class="primary-btn">Add Item</button>
+                <table id="item-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>SKU</th>
+                            <th>Price (₹)</th>
+                            <th>Quantity</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Items will be appended here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Banking Section -->
+            <section id="banking" class="section">
+                <h2>Banking</h2>
+                <button id="add-bank-account-btn" class="primary-btn">Add Bank Account</button>
+                <table id="bank-account-table">
+                    <thead>
+                        <tr>
+                            <th>Account Name</th>
+                            <th>Balance (₹)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Bank accounts will be appended here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Recurring Invoices Section -->
+            <section id="recurringInvoices" class="section">
+                <h2>Recurring Invoices</h2>
+                <button id="add-recurring-invoice-btn" class="primary-btn">Create Recurring Invoice</button>
+                <table id="recurring-invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Template No</th>
+                            <th>Customer</th>
+                            <th>Frequency</th>
+                            <th>Next Date</th>
+                            <th>Total Amount (₹)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Recurring invoices will be appended here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Recurring Bills Section -->
+            <section id="recurringBills" class="section">
+                <h2>Recurring Bills</h2>
+                <button id="add-recurring-bill-btn" class="primary-btn">Create Recurring Bill</button>
+                <table id="recurring-bill-table">
+                    <thead>
+                        <tr>
+                            <th>Template No</th>
+                            <th>Supplier</th>
+                            <th>Frequency</th>
+                            <th>Next Date</th>
+                            <th>Total Amount (₹)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Recurring bills will be appended here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Sales (Invoices) Section -->
+            <section id="sales" class="section">
+                <h2>Sales Invoices</h2>
+                <button id="add-invoice-btn" class="primary-btn">Create Invoice</button>
+                <table id="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Invoice No</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Total Amount (₹)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Invoices will be appended here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Purchases Section -->
+            <section id="purchases" class="section">
+                <h2>Purchase Invoices</h2>
+                <button id="add-purchase-btn" class="primary-btn">Record Purchase</button>
+                <table id="purchase-table">
+                    <thead>
+                        <tr>
+                            <th>Purchase No</th>
+                            <th>Date</th>
+                            <th>Supplier</th>
+                            <th>Total Amount (₹)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Purchases will be appended here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Expenses Section -->
+            <section id="expenses" class="section">
+                <h2>Expenses</h2>
+                <button id="add-expense-btn" class="primary-btn">Record Expense</button>
+                <table id="expense-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Amount (₹)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Expenses will be appended here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="section">
+                <h2>Reports</h2>
+                <p>Select a report to view:</p>
+                <ul class="report-list">
+                    <li data-report="salesReport" class="report-link">Sales Report</li>
+                    <li data-report="purchaseReport" class="report-link">Purchase Report</li>
+                    <li data-report="expenseReport" class="report-link">Expense Report</li>
+                    <li data-report="profitLossReport" class="report-link">Profit & Loss Report</li>
+                    <li data-report="gstReport" class="report-link">GST Summary Report</li>
+                </ul>
+                <div id="report-content">
+                    <!-- Reports will be rendered here -->
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section">
+                <h2>Settings</h2>
+                <form id="settings-form">
+                    <label for="company-name">Company Name</label>
+                    <input type="text" id="company-name" placeholder="Vaibwork PVT LTD">
+                    
+                    <label for="company-phone">Phone</label>
+                    <input type="text" id="company-phone" placeholder="Enter phone number">
+                    
+                    <label for="company-address">Address</label>
+                    <textarea id="company-address" placeholder="Enter company address"></textarea>
+
+                    <label for="invoice-prefix">Invoice Prefix</label>
+                    <input type="text" id="invoice-prefix" placeholder="VSOL">
+
+                    <!-- Additional organization details -->
+                    <label for="company-gstin">Company GSTIN</label>
+                    <input type="text" id="company-gstin" placeholder="Enter GSTIN">
+
+                    <label for="company-logo">Company Logo</label>
+                    <input type="file" id="company-logo" accept="image/*">
+                    <div class="image-preview" id="logo-preview-container" style="margin-bottom:1rem;"></div>
+
+                    <label for="company-signature">Authorized Signature</label>
+                    <input type="file" id="company-signature" accept="image/*">
+                    <div class="image-preview" id="signature-preview-container" style="margin-bottom:1rem;"></div>
+
+                    <button type="submit" class="primary-btn">Save Settings</button>
+                </form>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modal Overlay for forms -->
+    <div id="modal-overlay" class="hidden">
+        <div id="modal-content"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
